@@ -191,11 +191,6 @@ export default function App() {
   const [showMarker, setShowMarker] =
     useState(false)
 
-  const [
-    hoveredRow,
-    setHoveredRow,
-  ] = useState<MortgageRow | null>(null)
-
   useEffect(() => {
     setShowMarker(false)
 
@@ -318,21 +313,13 @@ export default function App() {
     payload,
     label,
   }: any) {
-    const row =
-      hoveredRow ||
-      (active &&
-      payload &&
-      payload.length
-        ? {
-            year: label,
-            interestPaid:
-              payload[0].value,
-            principalPaid:
-              payload[1].value,
-          }
-        : null)
-
-    if (!row) return null
+    if (
+      !active ||
+      !payload ||
+      !payload.length
+    ) {
+      return null
+    }
 
     return (
       <div
@@ -351,8 +338,7 @@ export default function App() {
             marginBottom: 8,
           }}
         >
-          {Number(row.year).toFixed(1)}{' '}
-          years
+          {Number(label).toFixed(1)} years
         </div>
 
         <div
@@ -368,7 +354,7 @@ export default function App() {
 
           <span>
             {Number(
-              row.interestPaid,
+              payload[0].value,
             ).toFixed(1)}
             K
           </span>
@@ -386,7 +372,7 @@ export default function App() {
 
           <span>
             {Number(
-              row.principalPaid,
+              payload[1].value,
             ).toFixed(1)}
             K
           </span>
@@ -400,19 +386,13 @@ export default function App() {
     payload,
     label,
   }: any) {
-    const row =
-      hoveredRow ||
-      (active &&
-      payload &&
-      payload.length
-        ? {
-            year: label,
-            mortgageLeft:
-              payload[0].value,
-          }
-        : null)
-
-    if (!row) return null
+    if (
+      !active ||
+      !payload ||
+      !payload.length
+    ) {
+      return null
+    }
 
     return (
       <div
@@ -431,8 +411,7 @@ export default function App() {
             marginBottom: 8,
           }}
         >
-          {Number(row.year).toFixed(1)}{' '}
-          years
+          {Number(label).toFixed(1)} years
         </div>
 
         <div
@@ -447,7 +426,7 @@ export default function App() {
 
           <span>
             {Number(
-              row.mortgageLeft,
+              payload[0].value,
             ).toFixed(1)}
             K
           </span>
@@ -465,6 +444,7 @@ export default function App() {
             alignItems: 'center',
             gap: 12,
             marginBottom: 12,
+            flexWrap: 'wrap',
           }}
         >
           <div className="app-title">
@@ -479,9 +459,11 @@ export default function App() {
               fontSize: 12,
               color: '#666',
               textDecoration: 'none',
-              border: '1px solid #ddd',
+              border:
+                '1px solid #ddd',
               padding: '4px 8px',
-              transition: 'all 0.2s ease',
+              transition:
+                'all 0.2s ease',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.background =
@@ -525,18 +507,7 @@ export default function App() {
 
               <tbody>
                 {rawData.map((row) => (
-                  <tr
-                    key={row.year}
-                    onMouseEnter={() =>
-                      setHoveredRow(row)
-                    }
-                    onMouseLeave={() =>
-                      setHoveredRow(null)
-                    }
-                    style={{
-                      cursor: 'pointer',
-                    }}
-                  >
+                  <tr key={row.year}>
                     <td>{row.year}</td>
 
                     <td>
@@ -891,7 +862,8 @@ function LinkedSliderGroup({
         paddingBottom: 8,
         borderBottom:
           '1px solid rgba(0,0,0,0.06)',
-        transition: 'all 0.25s ease',
+        transition:
+          'all 0.25s ease',
         transform: pulse
           ? 'scale(1.01)'
           : 'scale(1)',
@@ -908,7 +880,8 @@ function LinkedSliderGroup({
           background: pulse
             ? '#111'
             : '#ddd',
-          transition: 'all 0.25s ease',
+          transition:
+            'all 0.25s ease',
         }}
       />
 
