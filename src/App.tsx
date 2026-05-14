@@ -459,8 +459,47 @@ export default function App() {
   return (
     <div className="app-shell">
       <main className="main-panel">
-        <div className="app-title">
-          Mortgage Visualizer
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            marginBottom: 12,
+          }}
+        >
+          <div className="app-title">
+            Mortgage Visualizer
+          </div>
+
+          <a
+            href="https://github.com/aaryamanb/mortgage-visualiser"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontSize: 12,
+              color: '#666',
+              textDecoration: 'none',
+              border: '1px solid #ddd',
+              padding: '4px 8px',
+              transition: 'all 0.2s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background =
+                '#111'
+
+              e.currentTarget.style.color =
+                'white'
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background =
+                'white'
+
+              e.currentTarget.style.color =
+                '#666'
+            }}
+          >
+            View Source
+          </a>
         </div>
 
         <div className="content-grid">
