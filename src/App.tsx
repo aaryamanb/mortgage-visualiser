@@ -588,7 +588,6 @@ export default function App() {
                         r={7}
                         fill="#ff0000"
                         stroke="none"
-                        isFront={true}
                       />
                     )}
                 </LineChart>
